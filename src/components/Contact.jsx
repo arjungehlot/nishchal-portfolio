@@ -34,20 +34,20 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="relative overflow-hidden card p-8 md:p-16">
         <div className="absolute -top-32 left-1/2 h-72 w-[600px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
-        <div className="relative">
-          <Reveal as="h2" className="h2 max-w-4xl">Have footage? <br /><span className="grad-text">Let's turn it into something people remember.</span></Reveal>
-          <Reveal delay={0.1}><p className="mt-6 max-w-2xl text-lg text-slate-400">Whether you need a high-retention reel, cinematic edit, motion graphics or creative visual content, let's build something worth watching.</p></Reveal>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <div className="relative text-center">
+          <Reveal as="h2" className="h2 mx-auto max-w-4xl">Have footage? <br /><span className="grad-text">Let's turn it into something people remember.</span></Reveal>
+          <Reveal delay={0.1}><p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400">Whether you need a high-retention reel, cinematic edit, motion graphics or creative visual content, let's build something worth watching.</p></Reveal>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#project-form" data-cursor="view" className="btn btn-primary">Start a Project</a>
             <a href={`mailto:${profile.email}`} data-cursor="view" className="btn btn-ghost">Email Me</a>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-slate-300">
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-3 text-slate-300">
             <li className="flex items-center gap-2"><MapPin size={18} className="text-accent" />{profile.location}</li>
             <li><a className="flex items-center gap-2 hover:text-white" href={`tel:${profile.phone.replace(/\s/g, '')}`}><Phone size={18} className="text-accent" />{profile.phone}</a></li>
             <li><a className="flex items-center gap-2 hover:text-white" href={`mailto:${profile.email}`}><Mail size={18} className="text-accent" />{profile.email}</a></li>
           </ul>
 
-          <div id="project-form" className="mt-14 max-w-2xl">
+          <div id="project-form" className="mx-auto mt-14 max-w-2xl text-left">
             <AnimatePresence mode="wait">
               {done ? (
                 <motion.div key="ok" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="grid place-items-center rounded-3xl border border-accent/30 bg-accent/5 p-12 text-center" role="status">

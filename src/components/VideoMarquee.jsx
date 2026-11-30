@@ -31,6 +31,7 @@ function Row({ items, vertical, onOpen }) {
 export default function VideoMarquee({ videos, onOpen }) {
   const v = videos.filter((x) => x.orientation === 'vertical')
   const h = videos.filter((x) => x.orientation === 'horizontal')
+  if (!v.length && !h.length) return null
   return (
     <section aria-label="Video showreel" className="py-6">
       {v.length > 0 && <Row items={v} vertical onOpen={(x) => onOpen(x, v)} />}

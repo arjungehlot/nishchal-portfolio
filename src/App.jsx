@@ -7,7 +7,8 @@ import Hero from './components/Hero'
 import VideoMarquee from './components/VideoMarquee'
 import About from './components/About'
 import Tools from './components/Tools'
-import Work from './components/Work'
+import WorkPreview from './components/WorkPreview'
+import WorkPage from './components/WorkPage'
 import Services from './components/Services'
 import Experience from './components/Experience'
 import Process from './components/Process'
@@ -18,9 +19,12 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { portfolioVideos } from './config/portfolioVideos'
 import { useOrientation } from './hooks/useOrientation'
+import { usePath } from './lib/router'
 const ProjectModal = lazy(() => import('./components/ProjectModal'))
 
 export default function App() {
+  const path = usePath()
+  const isWork = path.startsWith('/work')
   const videos = useOrientation(portfolioVideos)
   const [active, setActive] = useState(null)
   const [list, setList] = useState([])
@@ -29,18 +33,22 @@ export default function App() {
     <>
       <Background /><Cursor /><Navbar />
       <main>
-        <Hero />
-        <VideoMarquee videos={videos} onOpen={open} />
-        <About />
-        <Tools />
-        <Work videos={videos} onOpen={open} />
-        <Services />
-        <Experience />
-        <Process />
-        <BeforeAfter />
-        <Testimonials />
-        <FAQ />
-        <Contact />
+        {isWork ? <WorkPage videos={videos} onOpen={open} /> : (
+          <>
+            <Hero />
+            <VideoMarquee videos={videos.filter((v) => v.orientation === 'vertical')} onOpen={open} />
+            <About />
+            <Tools />
+            <WorkPreview videos={videos} onOpen={open} />
+            <Services />
+            <Experience />
+            <Process />
+            <BeforeAfter />
+            <Testimonials />
+            <FAQ />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
       <Suspense fallback={null}>
