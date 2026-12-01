@@ -9,6 +9,7 @@ import About from './components/About'
 import Tools from './components/Tools'
 import WorkPreview from './components/WorkPreview'
 import WorkPage from './components/WorkPage'
+import Social from './components/Social'
 import Services from './components/Services'
 import Experience from './components/Experience'
 import Process from './components/Process'
@@ -40,6 +41,7 @@ export default function App() {
             <About />
             <Tools />
             <WorkPreview videos={videos} onOpen={open} />
+            <Social />
             <Services />
             <Experience />
             <Process />
